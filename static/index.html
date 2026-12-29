@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Desk</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<noscript><p>Signal Desk needs JavaScript.</p></noscript>
+
+<main id="signin" class="signin" hidden>
+  <h1>Signal Desk</h1>
+  <p class="lede">Pick up the shift where the last one left it.</p>
+  <div class="rack">
+    <form id="login-form" class="strip login">
+      <label>Username
+        <input data-testid="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+      <label>Password
+        <input data-testid="password" name="password" type="password" autocomplete="current-password" required></label>
+      <button data-testid="login" class="primary">Sign in</button>
+      <p data-testid="login-error" class="error" role="alert" hidden></p>
+    </form>
+  </div>
+</main>
+
+<div id="desk" class="desk" hidden>
+  <header>
+    <h1>Signal Desk</h1>
+    <p data-testid="identity" class="identity"></p>
+    <button type="button" data-testid="logout" id="logout">Sign out</button>
+  </header>
+
+  <ul class="counts" aria-label="Incident counts">
+    <li><b data-testid="total"></b> total</li>
+    <li><b data-testid="open"></b> open</li>
+    <li><b data-testid="resolved"></b> resolved</li>
+    <li class="urgent" title="Open P1 and P2"><b data-testid="urgent"></b> urgent</li>
+  </ul>
+
+  <p data-testid="notice" id="notice" class="notice" role="alert" hidden></p>
+
+  <main class="board">
+    <section class="rack" aria-labelledby="rack-title">
+      <h2 id="rack-title" class="sr">Incidents</h2>
+      <div class="filters">
+        <input data-testid="search" id="search" type="search" placeholder="Search titles" aria-label="Search titles" autocomplete="off">
+        <select data-testid="filter-status" id="status" aria-label="Filter by status">
+          <option value="all">All statuses</option>
+          <option value="open">Open</option>
+          <option value="resolved">Resolved</option>
+        </select>
+        <select data-testid="filter-priority" id="priority" aria-label="Filter by priority">
+          <option value="all">All priorities</option>
+          <option>P1</option><option>P2</option><option>P3</option><option>P4</option>
+        </select>
+        <select data-testid="filter-assignee" id="assignee" aria-label="Filter by assignee">
+          <option value="all">All assignees</option>
+          <option>alex</option><option>sam</option>
+        </select>
+      </div>
+      <p data-testid="empty" id="empty" class="empty" role="status" hidden></p>
+      <ul id="list" class="strips"></ul>
+    </section>
+
+    <form id="create-form" class="new" aria-labelledby="new-title" hidden>
+      <h2 id="new-title">New incident</h2>
+      <label>Title
+        <input data-testid="title" name="title" maxlength="100" autocomplete="off" required></label>
+      <div class="pair">
+        <label>Priority
+          <select data-testid="priority" name="priority">
+            <option value="P1">P1 critical</option>
+            <option value="P2">P2 high</option>
+            <option value="P3" selected>P3 normal</option>
+            <option value="P4">P4 low</option>
+          </select></label>
+        <label>Assignee
+          <select data-testid="assignee" name="assignee">
+            <option>alex</option><option>sam</option>
+          </select></label>
+      </div>
+      <button data-testid="create" class="primary">Create incident</button>
+    </form>
+  </main>
+</div>
+</body>
+</html>

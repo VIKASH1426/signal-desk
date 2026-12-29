@@ -1,5 +1,7 @@
 # Signal Desk
 
+[![tests](https://github.com/VIKASH1426/signal-desk/actions/workflows/tests.yml/badge.svg)](https://github.com/VIKASH1426/signal-desk/actions/workflows/tests.yml)
+
 An offline shift-handover incident tracker: a lead creates and assigns incidents, engineers
 resolve their own, and every change is kept in a timeline that survives restarts.
 

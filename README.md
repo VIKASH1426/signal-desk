@@ -72,3 +72,7 @@ out-of-date incident, you see the latest version and can try again.
 - No registration, password change or deleting of incidents. Demo use on one machine only.
 
 Built with AI coding agents. I set the requirements, made the design decisions and approved the results.
+
+## Licence
+
+[MIT](LICENSE).
